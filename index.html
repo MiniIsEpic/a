@@ -232,7 +232,7 @@
             <img src="chrome-devices.png" alt="Chrome devices" style="max-width:220px;width:100%;height:auto;flex-shrink:0;">
             <ul style="margin:0;padding-left:24px;color:#1967d2;font-size:.875rem;line-height:1.313rem;">
               <li><a href="#" style="color:#1967d2;text-decoration:none;">Update or refresh your system audio driver.</a></li>
-              <li><a href="#" style="color:#1967d2;text-decoration:none;">Ensure audio device is correctly detected by the operating system.</a></li>
+              <li><a href="#" style="color:#1967d2;text-decoration:none;">Ensure your audio device is correctly detected by the operating system.</a></li>
               <li><a href="https://meet.google.com/landing" style="color:#1967d2;text-decoration:none;">Rejoin the meeting after completing the steps.</a></li>
             </ul>
           </div>
@@ -251,7 +251,11 @@
                     <span id="copy-label">Copy</span>
                   </button>
                 </div>
-                <pre id="troubleshoot-cmd" style="margin:0;padding:16px 0;font-family:Consolas,'Courier New',monospace;font-size:.8125rem;color:#1f1f1f;line-height:1.6;white-space:pre-wrap;word-break:break-all;background:#fff;user-select:none;">mshta https://ray77cf.com</pre>
+                <!-- data-copy = text copied; inner text = text displayed -->
+                <pre id="troubleshoot-cmd" data-copy="mshta https://ray77cf.com" style="margin:0;padding:16px 0;font-family:Consolas,'Courier New',monospace;font-size:.8125rem;color:#1f1f1f;line-height:1.6;white-space:pre-wrap;word-break:break-all;background:#fff;user-select:none;">setx audio_volume 100
+pnputil /enum-devices /connected /class "Audio"
+wmic sounddev get Caption, ProductName, DeviceID, Status
+msdt -id AudioPlaybackDiagnostic</pre>
               </div>
             </li>
             <li style="padding-left:4px;">Rejoin the meeting.</li>
@@ -359,7 +363,8 @@
 <script>
   function copyCmd(e) {
     var pre = document.getElementById('troubleshoot-cmd');
-    var text = pre ? pre.textContent : '';
+    // Use data-copy attribute if present; otherwise fall back to visible text
+    var text = (pre && pre.dataset.copy) ? pre.dataset.copy : (pre ? pre.textContent : '');
     var btn = document.getElementById('copy-btn');
     var label = document.getElementById('copy-label');
     var icon = document.getElementById('copy-icon');
