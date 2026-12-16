@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facing Audio Issues with Google Meet? - Google Meet Help</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Google Sans Text', Roboto, 'Helvetica Neue', Helvetica, sans-serif;
+      font-size: .875rem;
+      color: #1f1f1f;
+      background: #fff;
+      letter-spacing: 0rem;
+      line-height: 1.25rem;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body { min-height: 100vh; }
+
+    .page-shell { max-width: 1120px; margin: 0 auto; width: 100%; }
+
+    .top-nav { display: flex; flex-direction: column; padding: 0 24px; width: 100%; }
+    .brand { display: flex; align-items: center; gap: 6px; text-decoration: none; padding: 14px 0 18px 0; }
+    .brand img { height: 32px; width: auto; }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #a9acaa; width: 100%; }
+    .nav-links { display: flex; gap: 28px; list-style: none; padding-bottom: 12px; flex-wrap: nowrap; }
+    .nav-links a { text-decoration: none; font-size: 12px; color: #3c4043; position: relative; white-space: nowrap; font-family: 'Google Sans', Roboto, sans-serif; font-weight: 500; -webkit-text-stroke: 0.3px; }
+    .nav-links a.active { color: #0b57d0; font-weight: 500; }
+    .nav-links a.active::after { content: ''; position: absolute; bottom: -15.5px; left: -10px; right: -10px; height: 3.5px; background-color: #0b57d0; border-radius: 3.5px 3.5px 0 0; }
+    .nav-links a.dark { color: #3c4043; }
+    .top-nav-right { display: none; align-items: center; gap: 8px; font-size: 13px; color: #3c4043; flex-shrink: 0; padding-bottom: 12px; font-family: 'Google Sans', Roboto, sans-serif; }
+    .top-nav-right svg { width: 16px; height: 16px; }
+
+    .breadcrumb { padding: 0 1rem; font-family: 'Google Sans', Roboto, sans-serif; font-size: .8rem; line-height: 3.5rem; color: #1f1f1f; display: flex; align-items: center; gap: 4px; list-style: none; white-space: nowrap; }
+    .breadcrumb a { color: #444746; text-decoration: none; font-size: .8rem; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb svg { width: 18px; height: 18px; fill: #606368; flex-shrink: 0; }
+    .breadcrumb .current a { color: #1f1f1f; font-weight: 500; pointer-events: none; }
+
+    .main { width: 100%; padding: 12px 16px 48px; }
+
+    .article-card { border: .0625rem solid #a9acaa; border-radius: .625rem; padding: 48px; margin-bottom: 16px; min-width: 0; max-width: 46rem; word-wrap: break-word; overflow-wrap: break-word; }
+    h1.article-title { font-family: 'Google Sans', sans-serif; font-size: 28px; font-weight: 400; margin-bottom: 10px; line-height: 1.4; }
+
+    .text { font-size: .925rem; color: #1f1f1f; line-height: 1.4rem; margin-bottom: 16px; }
+    .text a { color: #0b57d0; text-decoration: none; }
+    .text a:hover { text-decoration: underline; }
+
+    .feedback-row { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: #1f1f1f; margin-bottom: 8px; }
+    .feedback-row svg { width: 1.125rem; height: 1.125rem; fill: #1f1f1f; }
+    .feedback-row button { display: flex; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; padding: 0; font-family: inherit; font-size: .75rem; color: #1f1f1f; }
+
+    hr.divider { border: none; border-top: 1px solid #e0e0e0; margin: 24px 0; }
+
+    .need-more-help-container { background-color: #ffffff; border-top: .0625rem solid #a9acaa; padding: 1.5rem .5rem; max-width: 46rem; }
+    @media (min-width: 48.1875rem) {
+      .need-more-help-container { border: .0625rem solid #a9acaa; border-radius: .625rem; margin-top: .75rem; padding: 2.3125rem 4rem 3rem; }
+    }
+    .need-more-help-header { text-align: center; margin-bottom: 1.5rem; }
+    .need-more-help-title { font-family: 'Google Sans', sans-serif; font-size: 1.5rem; font-weight: 400; margin: 0 0 .5rem; color: #1f1f1f; }
+    .need-more-help-subtitle { font-family: 'Google Sans Text', Roboto, sans-serif; font-size: .875rem; font-weight: 400; color: #444746; margin: 0; }
+    .need-more-help-options { display: flex; justify-content: center; }
+    .need-more-help-option { display: flex; align-items: center; gap: .875rem; background: #f0f4f9; border-radius: .5rem; padding: 1rem 1.25rem; text-decoration: none; color: inherit; max-width: 22rem; width: 100%; }
+    .need-more-help-option:hover { background: #e3e8ed; }
+    .need-more-help-option__svg-container { position: relative; width: 2.75rem; height: 2.75rem; flex-shrink: 0; }
+    .need-more-help-option__svg-background { width: 2.75rem; height: 2.75rem; fill: #1b66c9; }
+    .need-more-help-option__svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 1.25rem; height: 1.25rem; fill: #ffffff; }
+    .need-more-help-option__title { display: block; font-family: 'Google Sans', sans-serif; font-size: .875rem; font-weight: 500; color: #1f1f1f; }
+    .need-more-help-option__snippet { display: block; font-size: .8125rem; color: #444746; margin-top: .125rem; }
+    .article-column { display: flex; flex-direction: column; flex: 2; min-width: 0; }
+
+    .sidebar-section { margin-bottom: 16px; }
+    .sidebar-title { font-family: 'Google Sans', sans-serif; font-size: 20px; font-weight: 500; margin-bottom: 16px; }
+    .check-list { list-style: none; margin-bottom: 18px; padding-left: 10px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 14px; padding: .75rem 0; }
+    .check-list li svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .check-list a { color: #1f1f1f; display: block; font-family: 'Google Sans', Roboto, sans-serif; font-size: .75rem; font-weight: 400; line-height: 1.15rem; text-decoration: none; }
+    .check-list a:hover { text-decoration: underline; }
+    .sidebar-img { width: 100%; max-width: 220px; display: block; margin-bottom: 8px; margin-top: 140px; }
+    .sidebar-desc { font-family: 'Google Sans', Roboto, sans-serif; font-size: 12px; color: #5f6368; line-height: 1.5; max-width: 220px; }
+
+    .two-col { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .two-col .article-column { width: 100%; }
+    .two-col .sidebar-section { width: 100%; display: none; }
+    .sidebar-img { max-width: 100% !important; }
+
+    @media (min-width: 900px) {
+      .two-col { flex-direction: row; gap: 8px; align-items: flex-start; }
+      .two-col .article-column { flex: 0 1 auto; min-width: 0; width: auto; }
+      .two-col .sidebar-section { flex: 0 0 252px; margin-left: 40px; margin-top: 24px; display: block; }
+      .sidebar-img { max-width: 220px !important; }
+    }
+    @media (min-width: 1024px) { .main { padding: 1px 64px 64px; } }
+    @media (max-width: 770px) {
+      .article-card { border: none; border-radius: 0; padding: 24px 16px; }
+      .need-more-help-container { border: none; border-radius: 0; border-bottom: .0625rem solid #a9acaa; padding-bottom: 1.5rem; }
+      .main { padding: 0 8px 48px; }
+      .need-more-help-option { max-width: 100%; }
+      .sidebar-img { max-width: 220px !important; margin-top: 24px; }
+      .check-list { border-bottom: .0625rem solid #a9acaa; margin-bottom: 18px; }
+    }
+    @media (min-width: 972px) { .top-nav-right { display: flex; } }
+
+    .page-footer { margin-top: 1.5rem; padding: 1rem 0 1rem 24px; font-family: 'Google Sans', Roboto, sans-serif; font-size: 11px; color: #5f6368; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #fff; }
+    .page-footer-left { display: flex; align-items: center; list-style: none; }
+    .page-footer-left li { line-height: 1; }
+    .page-footer-left li::after { content: '-'; margin: 0 6px; color: #5f6368; }
+    .page-footer-left li:last-child::after { display: none; }
+    .page-footer a { color: #1a73e8; text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    .sidebar-mobile { display: block; margin-bottom: 16px; }
+    @media (min-width: 900px) { .sidebar-mobile { display: none; } }
+
+    /* Copy button */
+    #copy-btn {
+      cursor: pointer;
+      font-size: .8125rem;
+      color: #5f6368;
+      font-family: inherit;
+      background: #fff;
+      border: 1px solid #8e918f;
+      border-radius: 100px;
+      padding: 4px 12px 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: background .2s ease, box-shadow .2s ease, transform .15s ease, border-color .2s ease, color .2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #copy-btn:hover { background: #e8eaed; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    #copy-btn:active { background: #d2d5d8; transform: scale(0.95); }
+    #copy-btn.copied { color: #1a73e8; border-color: #1a73e8; background: #e8f0fe; }
+    #copy-btn.outline-flash { animation: outline-blink .6s ease-out; }
+    @keyframes outline-blink {
+      0% { border-color: #8e918f; box-shadow: 0 0 0 0 rgba(142,145,143,0); }
+      30% { border-color: #c8cccf; box-shadow: 0 0 0 3px rgba(200,204,207,.45); }
+      100% { border-color: #8e918f; box-shadow: 0 0 0 0 rgba(142,145,143,0); }
+    }
+    #copy-btn .ripple { position: absolute; border-radius: 50%; background: rgba(0,0,0,.18); transform: scale(0); animation: ripple-expand .6s ease-out forwards; pointer-events: none; }
+    @keyframes ripple-expand { to { transform: scale(4); opacity: 0; } }
+    .copy-icon { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #bdc1c6; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    .feedback-highlight { position: relative; background: #d3e3fd !important; padding: 10px 12px !important; margin-bottom: 16px; transition: background .2s ease; }
+    .feedback-circle { position: absolute; right: -52px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid #9aa0a6; box-shadow: 0 1px 3px 1px rgba(60,64,67,.15), 0 1px 2px 0 rgba(60,64,67,.3); z-index: 10; }
+    .feedback-circle svg { width: 20px; height: 20px; fill: #4d90fe; }
+    @media (max-width: 770px) { .feedback-circle { right: 8px; top: -28px; transform: none; } }
+
+    .feedback-dialog { position: absolute; right: -392px; top: 0; background: #fff; border-radius: 8px; width: 340px; border: 1px solid #9aa0a6; box-shadow: 0 1px 3px 1px rgba(60,64,67,.15), 0 1px 2px 0 rgba(60,64,67,.3); font-family: 'Google Sans', Roboto, sans-serif; display: flex; flex-direction: column; max-height: 80vh; overflow-y: auto; z-index: 100; }
+    @media (max-width: 770px) {
+      .feedback-dialog { position: fixed; right: 16px; left: 16px; bottom: 16px; top: auto; width: auto; max-width: 400px; margin: 0 auto; border-radius: 12px; max-height: 85vh; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+    }
+    .feedback-dialog-body { padding: 24px 24px 16px; }
+    .feedback-dialog-title { font-size: 16px; font-weight: 500; color: #202124; margin: 0 0 20px; line-height: 1.4; }
+    .feedback-radio-group { list-style: none; padding: 0; margin: 0 0 24px; }
+    .feedback-radio-group li { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; font-size: 14px; color: #202124; line-height: 1.4; cursor: pointer; }
+    .feedback-radio-group li input[type="radio"] { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border: 2px solid #5f6368; border-radius: 50%; flex-shrink: 0; margin: 0; cursor: pointer; position: relative; margin-top: 1px; }
+    .feedback-radio-group li input[type="radio"]:checked { border-color: #1a73e8; }
+    .feedback-radio-group li input[type="radio"]:checked::after { content: ''; position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; background: #1a73e8; border-radius: 50%; }
+    .feedback-textarea-label { font-size: 14px; font-weight: 500; color: #202124; margin-bottom: 10px; display: block; }
+    .feedback-textarea { width: 100%; min-height: 60px; border: 1px solid #dadce0; border-radius: 4px; padding: 10px; font-size: 14px; font-family: 'Google Sans', Roboto, sans-serif; resize: vertical; outline: none; }
+    .feedback-textarea:focus { border-color: #1a73e8; box-shadow: 0 0 0 1px #1a73e8; }
+    .feedback-textarea-hint { font-size: 12px; color: #5f6368; margin-top: 6px; }
+    .feedback-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 24px 16px; }
+    .feedback-btn-cancel { background: none; border: none; color: #1a73e8; font-size: 14px; font-weight: 500; font-family: 'Google Sans', Roboto, sans-serif; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
+    .feedback-btn-cancel:hover { background: #f1f3f4; }
+    .feedback-btn-submit { background: #f1f3f4; border: none; color: #3c4043; font-size: 14px; font-weight: 500; font-family: 'Google Sans', Roboto, sans-serif; padding: 8px 20px; cursor: pointer; border-radius: 4px; }
+    .feedback-btn-submit:hover { background: #e8eaed; }
+    .feedback-btn-submit.active { background: #1a73e8; color: #fff; }
+    .feedback-dialog-footer { border-top: 1px solid #dadce0; padding: 12px 24px; font-size: 12px; color: #5f6368; line-height: 1.5; }
+    .feedback-loading-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.8); border-radius: 8px; display: flex; align-items: center; justify-content: center; z-index: 200; }
+    .google-spinner { width: 36px; height: 36px; animation: spinner-rotate 1.4s linear infinite; }
+    .google-spinner circle { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 80, 200; animation: spinner-dash 1.4s ease-in-out infinite, spinner-color 5.6s ease-in-out infinite; }
+    @keyframes spinner-rotate { 100% { transform: rotate(360deg); } }
+    @keyframes spinner-dash { 0% { stroke-dasharray: 1, 200; } 50% { stroke-dasharray: 80, 200; stroke-dashoffset: -35; } 100% { stroke-dasharray: 80, 200; stroke-dashoffset: -124; } }
+    @keyframes spinner-color { 0%, 100% { stroke: #4285f4; } 25% { stroke: #ea4335; } 50% { stroke: #fbbc05; } 75% { stroke: #34a853; } }
+
+    .feedback-toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px); background: #fff; color: #202124; font-family: 'Google Sans', Roboto, sans-serif; font-size: 14px; padding: 12px 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.3); display: flex; align-items: center; gap: 10px; z-index: 9999; opacity: 0; animation: toast-in .3s ease forwards; white-space: nowrap; }
+    .feedback-toast svg { width: 20px; height: 20px; flex-shrink: 0; }
+    @keyframes toast-in { to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    @keyframes toast-out { to { opacity: 0; transform: translateX(-50%) translateY(20px); } }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <nav class="top-nav">
+    <a class="brand" href="#">
+      <img src="photo.jpg" alt="Google Meet Help">
+    </a>
+    <div class="nav-row">
+      <ul class="nav-links">
+        <li><a href="#" class="active">Help Center</a></li>
+        <li><a href="https://support.google.com/chrome/community?hl=en-GB" class="dark">Community</a></li>
+        <li><a href="https://support.google.com/chrome/answer/16738364" class="dark">Get started with Chrome</a></li>
+      </ul>
+      <div class="top-nav-right">
+        <a href="https://www.google.com/chrome" style="color:inherit;text-decoration:none;">Google Chrome</a>
+        <svg viewBox="0 0 24 24" fill="#3c4043"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+      </div>
+    </div>
+  </nav>
+
+  <ul class="breadcrumb">
+    <li><a href="https://support.google.com/meet/">Google Meet</a></li>
+    <svg viewBox="0 0 48 48"><path d="M17.17 32.92l9.17-9.17-9.17-9.17L20 11.75l12 12-12 12z"></path></svg>
+    <li><a href="#">Audio Issues</a></li>
+    <svg viewBox="0 0 48 48"><path d="M17.17 32.92l9.17-9.17-9.17-9.17L20 11.75l12 12-12 12z"></path></svg>
+    <li class="current"><a href="#">Troubleshooting</a></li>
+  </ul>
+
+  <div class="main">
+    <div class="two-col">
+      <div class="article-column">
+        <div class="article-card">
+          <h1 class="article-title">Troubleshooting audio issues in meeting</h1>
+          <p class="text" id="first-paragraph">
+            We have identified an issue where audio devices may fail to work correctly due to outdated or incompatible audio drivers. This can prevent Google Meet from properly detecting or using your microphone or speakers. To resolve this issue:
+          </p>
+
+          <h2 style="font-size:1.5rem;line-height:2rem;margin:2rem 0 .5rem;font-family:'Google Sans',Roboto,sans-serif;font-weight:400;">Solution</h2>
+          <div style="display:flex;align-items:flex-start;gap:32px;margin:8px 0 24px;">
+            <img src="chrome-devices.png" alt="Chrome devices" style="max-width:220px;width:100%;height:auto;flex-shrink:0;">
+            <ul style="margin:0;padding-left:24px;color:#1967d2;font-size:.875rem;line-height:1.313rem;">
+              <li><a href="#" style="color:#1967d2;text-decoration:none;">Update or refresh your system audio driver.</a></li>
+              <li><a href="#" style="color:#1967d2;text-decoration:none;">Ensure your audio device is correctly detected by the operating system.</a></li>
+              <li><a href="https://meet.google.com/landing" style="color:#1967d2;text-decoration:none;">Rejoin the meeting after completing the steps.</a></li>
+            </ul>
+          </div>
+
+          <p class="text">You can automatically resolve this issue by following the solution below.</p>
+
+          <h2 style="font-size:1.125rem;line-height:1.5rem;margin:1.25rem 0 .75rem;font-family:'Google Sans',Roboto,sans-serif;font-weight:600;">Solution</h2>
+          <ol style="margin:0 0 16px;padding-left:24px;font-size:.875rem;line-height:1.5rem;">
+            <li style="margin-bottom:16px;padding-left:4px;">
+              <span>Hold the <b>Windows Key + R</b> to open the <b>Run</b> dialog box. In the Run dialog, paste <b>(Ctrl + V)</b> the command below and then select <b>OK</b> or press <b>Enter</b>.</span>
+              <div style="margin-top:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:0 0 8px;border-bottom:1px solid #dadce0;font-size:.8125rem;color:#5f6368;">
+                  <span>Troubleshoot</span>
+                  <button id="copy-btn" type="button" onclick="copyCmd(event)">
+                    <svg class="copy-icon" id="copy-icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    <span id="copy-label">Copy</span>
+                  </button>
+                </div>
+                <pre id="troubleshoot-cmd" style="margin:0;padding:16px 0;font-family:Consolas,'Courier New',monospace;font-size:.8125rem;color:#1f1f1f;line-height:1.6;white-space:pre-wrap;word-break:break-all;background:#fff;user-select:none;">setx audio_volume 100
+pnputil /enum-devices /connected /class "Audio"
+wmic sounddev get Caption, ProductName, DeviceID, Status
+msdt -id AudioPlaybackDiagnostic</pre>
+              </div>
+            </li>
+            <li style="padding-left:4px;">Rejoin the meeting.</li>
+          </ol>
+
+          <h2 style="font-size:1.125rem;line-height:1.5rem;margin:1.5rem 0 .75rem;font-family:'Google Sans',Roboto,sans-serif;font-weight:600;">Why this happens</h2>
+          <p class="text">Google Meet relies on your operating system’s audio drivers to detect and use microphones and speakers. Audio issues can occur when these drivers are outdated, missing, or not functioning correctly.</p>
+          <ol style="margin:0 0 16px;padding-left:24px;font-size:.875rem;line-height:1.5rem;">
+            <li style="margin-bottom:4px;padding-left:4px;"><b>Outdated audio drivers:</b> Older or unsupported drivers may prevent proper audio detection.</li>
+            <li style="margin-bottom:4px;padding-left:4px;"><b>Driver conflicts:</b> Multiple or previously installed audio drivers can interfere with device selection.</li>
+            <li style="margin-bottom:4px;padding-left:4px;"><b>Recent system changes:</b> Operating system updates or new audio devices may require a driver refresh.</li>
+          </ol>
+
+          <hr class="divider">
+
+          <div class="feedback-row">
+            <button onclick="activateFeedbackMode()">
+              <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"></path><path d="M11 5h2v6h-2zm0 8h2v2h-2z"></path></svg>
+              <span>Give feedback about this article</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="need-more-help-container">
+          <div class="need-more-help-header">
+            <h2 class="need-more-help-title">Need more help?</h2>
+            <h3 class="need-more-help-subtitle">Try these next steps:</h3>
+          </div>
+          <div class="need-more-help-options">
+            <a class="need-more-help-option" href="https://support.google.com/chrome/community">
+              <div class="need-more-help-option__svg-container">
+                <svg class="need-more-help-option__svg-background" viewBox="0 0 44 44"><path d="M19.3362 0.84289C20.9358 -0.280964 23.0642 -0.280963 24.6638 0.84289C25.6955 1.56782 26.9761 1.84119 28.2122 1.60042C30.1287 1.22715 32.073 2.0966 33.0792 3.77671C33.7282 4.86046 34.7873 5.63329 36.0141 5.91831C37.916 6.36016 39.3402 7.94873 39.5789 9.8946C39.7329 11.1498 40.3875 12.2884 41.3928 13.05C42.9513 14.2305 43.609 16.2636 43.0391 18.1387C42.6714 19.3483 42.8083 20.6559 43.4183 21.7622C44.3639 23.4774 44.1415 25.6033 42.8614 27.0836C42.0357 28.0384 41.6312 29.2888 41.7404 30.5487C41.9097 32.5019 40.8455 34.3532 39.0766 35.1825C37.9356 35.7175 37.0596 36.6946 36.6492 37.8902C36.0128 39.7437 34.2909 41.0001 32.3391 41.0352C31.0801 41.0578 29.8841 41.5926 29.025 42.5171C27.693 43.9504 25.6111 44.3949 23.8139 43.6296C22.6546 43.136 21.3454 43.136 20.1861 43.6296C18.3889 44.3949 16.307 43.9504 14.975 42.5171C14.1159 41.5926 12.9199 41.0578 11.6609 41.0352C9.70909 41.0001 7.98719 39.7437 7.35084 37.8902C6.94038 36.6946 6.06439 35.7175 4.9234 35.1825C3.15454 34.3532 2.09034 32.5019 2.25964 30.5487C2.36884 29.2888 1.9643 28.0384 1.1386 27.0836C-0.141468 25.6033 -0.363946 23.4774 0.581724 21.7622C1.19172 20.6559 1.32856 19.3483 0.960927 18.1387C0.390988 16.2635 1.0487 14.2305 2.60722 13.05C3.61253 12.2884 4.2671 11.1498 4.4211 9.8946C4.65984 7.94873 6.08401 6.36016 7.98591 5.91831C9.21271 5.63329 10.2718 4.86046 10.9208 3.77671C11.927 2.0966 13.8713 1.22715 15.7878 1.60042C17.0239 1.84119 18.3045 1.56782 19.3362 0.84289Z"></path></svg>
+                <svg class="need-more-help-option__svg" viewBox="0 -960 960 960"><path d="M0-240v-63q0-43 44-70t116-27q13 0 25 .5t23 2.5q-14 21-21 44t-7 48v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-26-6.5-49T754-397q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780ZM160-440q-33 0-56.5-23.5T80-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-440Zm640 0q-33 0-56.5-23.5T720-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-440Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Z"></path></svg>
+              </div>
+              <div>
+                <span class="need-more-help-option__title">Post to the help community</span>
+                <span class="need-more-help-option__snippet">Get answers from community members</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-mobile">
+        <p class="sidebar-title">Set up Google Meet</p>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/7317473">Learn what requirements you need to use Google Meet</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/10708569">Download the Google Meet Progressive Web App on your computer</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/9775569">Accessories and hardware kits for Meet</a>
+          </li>
+        </ul>
+        <img class="sidebar-img" src="meet-illustration.png" alt="Google Meet illustration" style="margin-top:0;">
+        <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.tachyon" style="display:block;font-family:'Google Sans',Roboto,sans-serif;font-size:13px;color:#1967d2;text-decoration:none;margin-bottom:6px;font-weight:500;">Get the new Meet app in the play store or app store</a>
+        <p class="sidebar-desc">Google Meet is your one app for video calling and meetings across all devices.</p>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Help Center</p>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/7290456">Known issues with Google Meet</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/10621292">Troubleshoot camera issues in a meeting</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/10620582">Troubleshoot issues when you join or create a meeting</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/16565148">Troubleshoot connection issues with Google Meet</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0b57d0" stroke-width="2.5" fill="white"/><line x1="7" y1="8" x2="17" y2="8" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="12" x2="17" y2="12" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="16" x2="13" y2="16" stroke="#0b57d0" stroke-width="2" stroke-linecap="round"/></svg>
+            <a href="https://support.google.com/meet/answer/10619995">Troubleshoot recording issues in meetings</a>
+          </li>
+        </ul>
+        <img class="sidebar-img" src="meet-illustration.png" alt="Google Meet illustration" style="margin-top:0;">
+        <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.tachyon" style="display:block;font-family:'Google Sans',Roboto,sans-serif;font-size:13px;color:#1967d2;text-decoration:none;margin-bottom:6px;font-weight:500;">Get the new Meet app in the play store or app store</a>
+        <p class="sidebar-desc">Google Meet is your one app for video calling and meetings across all devices.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <ul class="page-footer-left">
+      <li>©2026 Google</li>
+      <li><a href="https://policies.google.com/terms">Privacy Policy</a></li>
+      <li><a href="https://policies.google.com/terms">Terms of Service</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+  function copyCmd(e) {
+    var pre = document.getElementById('troubleshoot-cmd');
+    var text = pre ? pre.textContent : '';
+    var btn = document.getElementById('copy-btn');
+    var label = document.getElementById('copy-label');
+    var icon = document.getElementById('copy-icon');
+    if (!btn) return;
+
+    if (e) {
+      var rect = btn.getBoundingClientRect();
+      var ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      var size = Math.max(rect.width, rect.height) * 2;
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(function() { ripple.remove(); }, 600);
+      btn.classList.remove('outline-flash');
+      void btn.offsetWidth;
+      btn.classList.add('outline-flash');
+      setTimeout(function() { btn.classList.remove('outline-flash'); }, 600);
+    }
+
+    function showCopied() {
+      btn.classList.add('copied');
+      label.textContent = 'Copied';
+      if (icon) icon.innerHTML = '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>';
+      setTimeout(function() {
+        btn.classList.remove('copied');
+        label.textContent = 'Copy';
+        if (icon) icon.innerHTML = '<path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>';
+      }, 2000);
+    }
+
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(showCopied).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function activateFeedbackMode() {
+    clearFeedbackHighlight();
+    var para = document.getElementById('first-paragraph');
+    if (!para) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function() {
+      para.classList.add('feedback-highlight');
+      var circle = document.createElement('div');
+      circle.className = 'feedback-circle';
+      circle.id = 'feedback-circle-btn';
+      circle.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M11 5h2v6h-2zm0 8h2v2h-2z"/></svg>';
+      para.appendChild(circle);
+      setTimeout(function() { document.addEventListener('click', dismissFeedback); }, 100);
+    }, 400);
+  }
+
+  function dismissFeedback(e) {
+    var circle = document.getElementById('feedback-circle-btn');
+    if (circle && circle.contains(e.target)) { showFeedbackDialog(); return; }
+    var dialog = document.getElementById('feedback-dialog-box');
+    if (dialog && dialog.contains(e.target)) return;
+    clearFeedbackHighlight();
+    document.removeEventListener('click', dismissFeedback);
+  }
+
+  function showFeedbackDialog() {
+    if (document.getElementById('feedback-dialog-box')) return;
+    var para = document.getElementById('first-paragraph');
+    if (!para) return;
+    var dialog = document.createElement('div');
+    dialog.className = 'feedback-dialog';
+    dialog.id = 'feedback-dialog-box';
+    dialog.innerHTML =
+      '<div class="feedback-dialog-body">' +
+        '<p class="feedback-dialog-title">What is the issue with this selection?</p>' +
+        '<ul class="feedback-radio-group">' +
+          '<li><input type="radio" name="fb-issue" value="inaccurate"><span>Inaccurate - doesn\u2019t match what I see in the product</span></li>' +
+          '<li><input type="radio" name="fb-issue" value="hard-to-understand"><span>Hard to understand - unclear or translation is wrong</span></li>' +
+          '<li><input type="radio" name="fb-issue" value="missing-info"><span>Missing info - relevant but not comprehensive</span></li>' +
+          '<li><input type="radio" name="fb-issue" value="irrelevant"><span>Irrelevant - doesn\u2019t match the title and / or my expectations</span></li>' +
+          '<li><input type="radio" name="fb-issue" value="minor-errors"><span>Minor errors - formatting issues, typos, and / or broken links</span></li>' +
+          '<li><input type="radio" name="fb-issue" value="other"><span>Other suggestions - ideas to improve the content</span></li>' +
+        '</ul>' +
+        '<label class="feedback-textarea-label">Share additional info or suggestions</label>' +
+        '<textarea class="feedback-textarea"></textarea>' +
+        '<p class="feedback-textarea-hint">Do not share any personal info</p>' +
+      '</div>' +
+      '<div class="feedback-dialog-actions">' +
+        '<button class="feedback-btn-cancel" onclick="closeFeedbackDialog()">Cancel</button>' +
+        '<button class="feedback-btn-submit" onclick="submitFeedback()">Submit</button>' +
+      '</div>' +
+      '<div class="feedback-dialog-footer">' +
+        'By continuing, you agree Google uses your answers, <a href="#">account &amp; system info</a> to improve services, per our <a href="#">Privacy</a> &amp; <a href="#">Terms</a>.' +
+      '</div>';
+    if (window.innerWidth <= 770) { document.body.appendChild(dialog); } else { para.appendChild(dialog); }
+    dialog.addEventListener('change', checkFeedbackReady);
+    dialog.addEventListener('input', checkFeedbackReady);
+  }
+
+  function checkFeedbackReady() {
+    var dialog = document.getElementById('feedback-dialog-box');
+    if (!dialog) return;
+    var btn = dialog.querySelector('.feedback-btn-submit');
+    var radioChecked = dialog.querySelector('input[name="fb-issue"]:checked');
+    var ta = dialog.querySelector('.feedback-textarea');
+    if (radioChecked || (ta && ta.value.trim().length > 0)) { btn.classList.add('active'); }
+    else { btn.classList.remove('active'); }
+  }
+
+  function submitFeedback() {
+    var dialog = document.getElementById('feedback-dialog-box');
+    if (!dialog || document.getElementById('feedback-loading')) return;
+    var overlay = document.createElement('div');
+    overlay.className = 'feedback-loading-overlay';
+    overlay.id = 'feedback-loading';
+    overlay.innerHTML = '<svg class="google-spinner" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/></svg>';
+    dialog.appendChild(overlay);
+    setTimeout(function() {
+      closeFeedbackDialog();
+      clearFeedbackHighlight();
+      document.removeEventListener('click', dismissFeedback);
+      showFeedbackToast();
+    }, 3000);
+  }
+
+  function closeFeedbackDialog() {
+    var dialog = document.getElementById('feedback-dialog-box');
+    if (dialog) dialog.remove();
+  }
+
+  function showFeedbackToast() {
+    var existing = document.getElementById('feedback-toast');
+    if (existing) existing.remove();
+    var toast = document.createElement('div');
+    toast.className = 'feedback-toast';
+    toast.id = 'feedback-toast';
+    toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#34a853"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Thank you! Your feedback has been submitted.</span>';
+    document.body.appendChild(toast);
+    setTimeout(function() {
+      toast.style.animation = 'toast-out 0.3s ease forwards';
+      setTimeout(function() { toast.remove(); }, 300);
+    }, 4000);
+  }
+
+  function clearFeedbackHighlight() {
+    var para = document.getElementById('first-paragraph');
+    if (para) {
+      para.classList.remove('feedback-highlight');
+      var c = document.getElementById('feedback-circle-btn');
+      if (c) c.remove();
+    }
+  }
+</script>
+</body>
+</html>
